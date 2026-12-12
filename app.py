@@ -46,6 +46,26 @@ st.markdown(
         border-right: 1px solid #E3EEF1; border-bottom: 1px solid #E3EEF1;
       }}
       .small-muted {{ color: #607D86; font-size: .85rem; }}
+      
+/* Improve main page text visibility */
+[data-testid="stAppViewContainer"] .main {
+    color: #183642 !important;
+}
+
+[data-testid="stAppViewContainer"] .stMarkdown p,
+[data-testid="stAppViewContainer"] .stMarkdown h2,
+[data-testid="stAppViewContainer"] .stMarkdown h3,
+[data-testid="stAppViewContainer"] .stMarkdown li,
+[data-testid="stAppViewContainer"] label {
+    color: #183642 !important;
+}
+
+/* Keep hero banner text white */
+[data-testid="stAppViewContainer"] .hero h1,
+[data-testid="stAppViewContainer"] .hero p {
+    color: #FFFFFF !important;
+}
+
     </style>
     """,
     unsafe_allow_html=True,
