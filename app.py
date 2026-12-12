@@ -24,48 +24,64 @@ DARK = "#183642"
 st.markdown(
     f"""
     <style>
-      .stApp {{ background: linear-gradient(180deg, #F5FAFC 0%, #FFFFFF 45%); }}
-      [data-testid="stSidebar"] {{ background: #073B5C; }}
-      [data-testid="stSidebar"] * {{ color: white !important; }}
+      /* Overall light theme and readable main-page typography */
+      .stApp {{ background: linear-gradient(180deg, #F5FAFC 0%, #FFFFFF 48%); }}
+      [data-testid="stAppViewContainer"] {{ background: transparent; }}
+      [data-testid="stAppViewContainer"] .block-container {{ color: {DARK} !important; }}
+      [data-testid="stAppViewContainer"] [data-testid="stMarkdownContainer"],
+      [data-testid="stAppViewContainer"] [data-testid="stMarkdownContainer"] p,
+      [data-testid="stAppViewContainer"] [data-testid="stMarkdownContainer"] h1,
+      [data-testid="stAppViewContainer"] [data-testid="stMarkdownContainer"] h2,
+      [data-testid="stAppViewContainer"] [data-testid="stMarkdownContainer"] h3,
+      [data-testid="stAppViewContainer"] [data-testid="stMarkdownContainer"] h4,
+      [data-testid="stAppViewContainer"] [data-testid="stMarkdownContainer"] li,
+      [data-testid="stAppViewContainer"] [data-testid="stMarkdownContainer"] strong,
+      [data-testid="stAppViewContainer"] label {{ color: {DARK} !important; }}
+      [data-testid="stAppViewContainer"] [data-testid="stCaptionContainer"],
+      [data-testid="stAppViewContainer"] [data-testid="stCaptionContainer"] p {{
+        color: #49636D !important;
+      }}
+
+      /* Sidebar */
+      [data-testid="stSidebar"] {{ background: {NAVY}; }}
+      [data-testid="stSidebar"] [data-testid="stMarkdownContainer"],
+      [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p,
+      [data-testid="stSidebar"] [data-testid="stMarkdownContainer"] span,
+      [data-testid="stSidebar"] [data-testid="stCaptionContainer"],
+      [data-testid="stSidebar"] [data-testid="stCaptionContainer"] p,
+      [data-testid="stSidebar"] label {{ color: #FFFFFF !important; }}
+
+      /* Hero banner */
       .hero {{
-        padding: 1.45rem 1.7rem; border-radius: 18px; color: white;
+        padding: 1.45rem 1.7rem; border-radius: 18px; color: #FFFFFF;
         background: linear-gradient(115deg, {NAVY}, {BLUE}, {TEAL});
         margin-bottom: 1rem;
       }}
-      .hero h1 {{ color: white; font-size: 2rem; margin: 0 0 .35rem 0; }}
-      .hero p {{ color: #E9FBFF; margin: 0; }}
-      .section-note {{ color: #49636D; font-size: .94rem; }}
+      .hero h1 {{ color: #FFFFFF !important; font-size: 2rem; margin: 0 0 .35rem 0; }}
+      .hero p {{ color: #E9FBFF !important; margin: 0; }}
+      .section-note {{ color: #49636D !important; font-size: .94rem; }}
+
+      /* KPI cards */
       div[data-testid="stMetric"] {{
-        background: white; border: 1px solid #DCE9ED; border-radius: 14px;
+        background: #FFFFFF; border: 1px solid #DCE9ED; border-radius: 14px;
         padding: 14px 16px; box-shadow: 0 2px 8px rgba(7,59,92,.05);
       }}
-      h2, h3 {{ color: {NAVY}; }}
+      div[data-testid="stMetric"] label,
+      div[data-testid="stMetric"] [data-testid="stMetricLabel"],
+      div[data-testid="stMetric"] [data-testid="stMetricValue"] {{
+        color: {DARK} !important;
+      }}
+      h1, h2, h3 {{ color: {NAVY} !important; }}
+
+      /* Group member cards */
       .member-card {{
-        background: white; border-left: 4px solid {TEAL}; border-radius: 9px;
+        background: #FFFFFF; color: {DARK} !important;
+        border-left: 4px solid {TEAL}; border-radius: 9px;
         padding: 12px 14px; margin: 6px 0; border-top: 1px solid #E3EEF1;
         border-right: 1px solid #E3EEF1; border-bottom: 1px solid #E3EEF1;
       }}
-      .small-muted {{ color: #607D86; font-size: .85rem; }}
-      
-/* Improve main page text visibility */
-[data-testid="stAppViewContainer"] .main {{
-    color: #183642 !important;
-}}
-
-[data-testid="stAppViewContainer"] .stMarkdown p,
-[data-testid="stAppViewContainer"] .stMarkdown h2,
-[data-testid="stAppViewContainer"] .stMarkdown h3,
-[data-testid="stAppViewContainer"] .stMarkdown li,
-[data-testid="stAppViewContainer"] label {{
-    color: #183642 !important;
-}}
-
-/* Keep hero banner text white */
-[data-testid="stAppViewContainer"] .hero h1,
-[data-testid="stAppViewContainer"] .hero p {{
-    color: #FFFFFF !important;
-}}
-
+      .member-card b {{ color: {DARK} !important; }}
+      .small-muted {{ color: #607D86 !important; font-size: .85rem; }}
     </style>
     """,
     unsafe_allow_html=True,
