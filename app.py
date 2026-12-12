@@ -188,7 +188,7 @@ st.markdown(
     """
     <div class="hero">
       <h1>An Analysis of Revenue, Operating Costs, and Net Profit Trends</h1>
-      <p>Unilever PLC | 2023–2025 · Python in Business research project</p>
+      <p style="color:#FFFFFF !important;">Unilever PLC | 2023–2025 · Python in Business research project</p>
     </div>
     """,
     unsafe_allow_html=True,
@@ -203,10 +203,25 @@ if section == "Overview":
         "of performance from 2023 to 2025."
     )
     st.markdown("**Project details**")
+    def render_detail_card(label, value):
+        st.markdown(
+            f'''<div style="background:#EAF5F7 !important; border:1px solid #C8E2E8; '
+            f'border-left:5px solid #00A6A6; border-radius:12px; padding:18px 20px; '
+            f'min-height:112px; box-sizing:border-box; color:#183642 !important;">'
+            f'<div style="color:#087EAB !important; font-size:0.92rem; font-weight:700; '
+            f'margin-bottom:12px;">{label}</div>'
+            f'<div style="color:#183642 !important; font-size:1.12rem; font-weight:600;">{value}</div>'
+            f'</div>''',
+            unsafe_allow_html=True,
+        )
+
     c1, c2, c3 = st.columns(3)
-    c1.info("**Course**\n\nPython in Business")
-    c2.info("**Company**\n\nUnilever PLC")
-    c3.info("**Study period**\n\n2023–2025")
+    with c1:
+        render_detail_card("Course", "Python in Business")
+    with c2:
+        render_detail_card("Company", "Unilever PLC")
+    with c3:
+        render_detail_card("Study period", "2023–2025")
     st.markdown("**Instructor**")
     st.write("Shadekul Islam Shovo, Lecturer")
     st.subheader("Group members")
