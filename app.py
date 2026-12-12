@@ -204,16 +204,31 @@ if section == "Overview":
     )
     st.markdown("**Project details**")
     def render_detail_card(label, value):
-        st.markdown(
-            f'''<div style="background:#EAF5F7 !important; border:1px solid #C8E2E8; '
-            f'border-left:5px solid #00A6A6; border-radius:12px; padding:18px 20px; '
-            f'min-height:112px; box-sizing:border-box; color:#183642 !important;">'
-            f'<div style="color:#087EAB !important; font-size:0.92rem; font-weight:700; '
-            f'margin-bottom:12px;">{label}</div>'
-            f'<div style="color:#183642 !important; font-size:1.12rem; font-weight:600;">{value}</div>'
-            f'</div>''',
-            unsafe_allow_html=True,
-        )
+        card_html = f"""
+        <div style="
+            background-color: #EAF5F7;
+            border: 1px solid #C8E2E8;
+            border-left: 5px solid #00A6A6;
+            border-radius: 12px;
+            padding: 18px 20px;
+            min-height: 112px;
+            box-sizing: border-box;
+            color: #183642;
+        ">
+            <div style="
+                color: #087EAB;
+                font-size: 0.92rem;
+                font-weight: 700;
+                margin-bottom: 12px;
+            ">{label}</div>
+            <div style="
+                color: #183642;
+                font-size: 1.12rem;
+                font-weight: 600;
+            ">{value}</div>
+        </div>
+        """
+        st.markdown(card_html, unsafe_allow_html=True)
 
     c1, c2, c3 = st.columns(3)
     with c1:
@@ -375,9 +390,21 @@ elif section == "Methodology & findings":
     - Revenue reached its highest supplied value in **{int(data.loc[data['Revenue'].idxmax(), 'Year'])}**.
     - Operating profit reached its highest supplied value in **{int(data.loc[data['Operating Profit'].idxmax(), 'Year'])}**.
     """)
-    st.info(
-        "Interpretation should consider both the direction and scale of changes. "
-        "The dataset alone does not explain the business reasons behind them."
+    st.markdown(
+        """
+        <div style="background:#EAF5F7; border:1px solid #C8E2E8; "
+        "border-left:5px solid #00A6A6; border-radius:12px; "
+        "padding:16px 18px; margin:12px 0 20px 0; "
+        "color:#183642 !important;">
+          <div style="font-weight:700; color:#087EAB !important; "
+          "margin-bottom:6px;">Interpretation note</div>
+          <div style="color:#183642 !important;">
+            Interpretation should consider both the direction and scale of changes.
+            The dataset alone does not explain the business reasons behind them.
+          </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
     st.header("Conclusion")
     st.write(
